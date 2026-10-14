@@ -31,7 +31,7 @@ For plain JavaScript, this might be `exec node src/main.js`. The container invok
 
 Listen on `0.0.0.0:8000`, or the port configured for your pod. The image runs as the unprivileged `icicle` user with `/app` as its working directory.
 
-New application endpoints called by a frontend must use `/api/...`, such as `/api/account/session`. Frontends call that relative path, and the shared proxy preserves the prefix and query string. Keep operational health at `GET /health`.
+New application endpoints called by a frontend must use `/api/...`, such as `/api/example/items`. Frontends call that relative path, and the shared proxy preserves the prefix and query string. Keep operational health at `GET /health`.
 
 ## Health response
 
@@ -90,4 +90,4 @@ See [configuration](https://github.com/icicle-ai/cicd-templates/wiki/Configurati
 
 ---
 
-_Source: [node-backend/service-setup.md](https://github.com/icicle-ai/cicd-templates/blob/main/node-backend/service-setup.md). Edit the repository file, then regenerate this wiki._
+_Source: [node-backend/service-setup.md](https://github.com/icicle-ai/cicd-templates/blob/main/node-backend/service-setup.md). Edit the repository file; changes on main publish here automatically._

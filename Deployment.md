@@ -19,4 +19,4 @@ A failed rollout fails CI and leaves the requested image configured. Inspect the
 
 ---
 
-_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file, then regenerate this wiki._
+_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file; changes on main publish here automatically._

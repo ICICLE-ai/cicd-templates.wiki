@@ -20,4 +20,4 @@ Frontend proxy support needs one initial image build. Later `BACKEND_URL` change
 
 ---
 
-_Source: [CHANGELOG.md](https://github.com/icicle-ai/cicd-templates/blob/main/CHANGELOG.md). Edit the repository file, then regenerate this wiki._
+_Source: [CHANGELOG.md](https://github.com/icicle-ai/cicd-templates/blob/main/CHANGELOG.md). Edit the repository file; changes on main publish here automatically._

@@ -63,7 +63,7 @@ def health(response: Response):
     }
 
 
-@app.get("/api/example")
+@app.get("/api/example/items")
 def example():
     return {"message": "Hello"}
 ```
@@ -96,4 +96,4 @@ CI fetches the authoritative Dockerfile from the same release as its workflow. S
 
 ---
 
-_Source: [python/service-setup.md](https://github.com/icicle-ai/cicd-templates/blob/main/python/service-setup.md). Edit the repository file, then regenerate this wiki._
+_Source: [python/service-setup.md](https://github.com/icicle-ai/cicd-templates/blob/main/python/service-setup.md). Edit the repository file; changes on main publish here automatically._

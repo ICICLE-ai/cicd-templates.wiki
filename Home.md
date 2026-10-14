@@ -18,8 +18,8 @@ Before deploying, the platform team must provision a Tapis pod, allow its image 
 
 ```yaml
 schema-version: 2
-service-name: accountapi
-pod-name: accountapi
+service-name: myservice
+pod-name: myservice
 service-version: 0.1.0
 project-name: myproject
 service-type: ai
@@ -60,4 +60,4 @@ For help, contact `#icicle-service-support` or open an [issue](https://github.co
 
 ---
 
-_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file, then regenerate this wiki._
+_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file; changes on main publish here automatically._
