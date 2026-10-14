@@ -2,7 +2,7 @@
 
 Use `runtime-type: node-backend` for a Node API or server-rendered application. For a static site, use the [frontend guide](https://github.com/icicle-ai/cicd-templates/wiki/Static-frontends).
 
-Start with the [shared quick start](https://github.com/icicle-ai/cicd-templates/wiki/Home#quick-start), then prepare the files below. Your framework, source layout, and CommonJS or ESM choice can stay as they are.
+Start with the [shared quick start](https://github.com/icicle-ai/cicd-templates/wiki/Quick-start#quick-start), then prepare the files below. Your framework, source layout, and CommonJS or ESM choice can stay as they are.
 
 ## Required files
 

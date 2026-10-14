@@ -2,7 +2,7 @@
 
 Use this template for any Python web service managed with uv. Keep your existing framework, build backend, and module layout.
 
-Follow the [shared quick start](https://github.com/icicle-ai/cicd-templates/wiki/Home#quick-start), then set `runtime-type: python` and a quoted `runtime-version`, such as `"3.13"`, in `icicle-service.yaml`.
+Follow the [shared quick start](https://github.com/icicle-ai/cicd-templates/wiki/Quick-start#quick-start), then set `runtime-type: python` and a quoted `runtime-version`, such as `"3.13"`, in `icicle-service.yaml`.
 
 ## Required files
 

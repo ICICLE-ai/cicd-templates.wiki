@@ -1,4 +1,5 @@
-- [Quick start](https://github.com/icicle-ai/cicd-templates/wiki/Home)
+- [Home](https://github.com/icicle-ai/cicd-templates/wiki/Home)
+- [Quick start](https://github.com/icicle-ai/cicd-templates/wiki/Quick-start)
 - [Python](https://github.com/icicle-ai/cicd-templates/wiki/Python)
 - [Node backend](https://github.com/icicle-ai/cicd-templates/wiki/Node-backend)
 - [Static frontends](https://github.com/icicle-ai/cicd-templates/wiki/Static-frontends)

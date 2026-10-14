@@ -4,7 +4,7 @@ Use `node-frontend` for an app that builds to static HTML, CSS, and JavaScript. 
 
 ## Prepare the app
 
-Follow the shared [quick start](https://github.com/icicle-ai/cicd-templates/wiki/Home#quick-start), then set `runtime-type: node-frontend` and a quoted Node `runtime-version`, such as `"22.11"`, in `icicle-service.yaml`. See [configuration](https://github.com/icicle-ai/cicd-templates/wiki/Configuration#configuration) for the schema and naming rules.
+Follow the shared [quick start](https://github.com/icicle-ai/cicd-templates/wiki/Quick-start#quick-start), then set `runtime-type: node-frontend` and a quoted Node `runtime-version`, such as `"22.11"`, in `icicle-service.yaml`. See [configuration](https://github.com/icicle-ai/cicd-templates/wiki/Configuration#configuration) for the schema and naming rules.
 
 Your repository needs:
 
