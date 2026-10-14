@@ -1,4 +1,4 @@
-## Versioning
+# Versioning
 
 Pin the reusable workflow and manual template downloads to **`v2.0.0`**. CI fetches the Dockerfiles, startup files, and helpers from the workflow's exact commit. Update the pin deliberately when adopting another tested release.
 
@@ -35,4 +35,4 @@ For help, contact `#icicle-service-support` or open an [issue](https://github.co
 
 ---
 
-_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file; changes on main publish here automatically._
+_Source: [docs/versioning.md](https://github.com/icicle-ai/cicd-templates/blob/main/docs/versioning.md). Edit the repository file; changes on main publish here automatically._

@@ -1,4 +1,4 @@
-## Deployment
+# Deployment
 
 Services run as unprivileged `icicle` (UID 999) and normally listen on **`0.0.0.0:8000`**. Backends start with a POSIX shell script ending in `exec`; applications handle shutdown signals. Keep the frontend image's shared entrypoint and allow time for graceful shutdown.
 
@@ -19,4 +19,4 @@ A failed rollout fails CI and leaves the requested image configured. Inspect the
 
 ---
 
-_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file; changes on main publish here automatically._
+_Source: [docs/deployment.md](https://github.com/icicle-ai/cicd-templates/blob/main/docs/deployment.md). Edit the repository file; changes on main publish here automatically._

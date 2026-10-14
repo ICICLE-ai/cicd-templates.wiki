@@ -1,4 +1,4 @@
-## Configuration
+# Configuration
 
 - New services use **schema 2**. `service-name` and `pod-name` must be identical: 4–64 lowercase ASCII letters/digits, starting with a letter. No spaces, hyphens, or underscores. This names the registry image and Tapis pod; Tapis manages internal container identifiers.
 - Existing services can retain **schema 1**, including different service/pod names. To migrate, coordinate the new image name and registry allowlist first; CI does not create or rename pods. Onboarding review must require schema 2 because CI cannot infer whether a service is new.
@@ -16,4 +16,4 @@ See the [annotated configuration](https://github.com/icicle-ai/cicd-templates/bl
 
 ---
 
-_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file; changes on main publish here automatically._
+_Source: [docs/configuration.md](https://github.com/icicle-ai/cicd-templates/blob/main/docs/configuration.md). Edit the repository file; changes on main publish here automatically._

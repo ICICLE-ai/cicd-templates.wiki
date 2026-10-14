@@ -60,4 +60,4 @@ For help, contact `#icicle-service-support` or open an [issue](https://github.co
 
 ---
 
-_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file; changes on main publish here automatically._
+_Source: [docs/quick-start.md](https://github.com/icicle-ai/cicd-templates/blob/main/docs/quick-start.md). Edit the repository file; changes on main publish here automatically._
