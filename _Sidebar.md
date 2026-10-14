@@ -1,0 +1,8 @@
+- [Quick start](https://github.com/icicle-ai/cicd-templates/wiki/Home)
+- [Python](https://github.com/icicle-ai/cicd-templates/wiki/Python)
+- [Node backend](https://github.com/icicle-ai/cicd-templates/wiki/Node-backend)
+- [Static frontends](https://github.com/icicle-ai/cicd-templates/wiki/Static-frontends)
+- [Configuration](https://github.com/icicle-ai/cicd-templates/wiki/Configuration)
+- [Deployment](https://github.com/icicle-ai/cicd-templates/wiki/Deployment)
+- [Versioning and maintenance](https://github.com/icicle-ai/cicd-templates/wiki/Versioning)
+- [Release notes](https://github.com/icicle-ai/cicd-templates/wiki/Release-notes)

@@ -4,12 +4,60 @@ Shared builds and deployment for Python services, Node servers, and static front
 
 ## Quick start
 
-Choose the guide for your runtime:
+Choose a runtime, then follow its short guide:
 
-- [Python services](https://github.com/ICICLE-ai/cicd-templates/blob/main/python/service-setup.md)
-- [Node servers](https://github.com/ICICLE-ai/cicd-templates/blob/main/node-backend/service-setup.md)
-- [Static frontends](https://github.com/ICICLE-ai/cicd-templates/blob/main/node-frontend/service-setup.md)
+| Runtime | Use it for | Guide | Copy into your repo |
+|---|---|---|---|
+| `python` | Python APIs and services | [Python setup](https://github.com/icicle-ai/cicd-templates/wiki/Python) | [`.dockerignore`](https://github.com/icicle-ai/cicd-templates/blob/main/python/.dockerignore) |
+| `node-backend` | Node APIs or frontends that need a running Node server | [Node setup](https://github.com/icicle-ai/cicd-templates/wiki/Node-backend) | [`.dockerignore`](https://github.com/icicle-ai/cicd-templates/blob/main/node-backend/.dockerignore) |
+| `node-frontend` | Static sites built by Node and served by Nginx | [Frontend setup](https://github.com/icicle-ai/cicd-templates/wiki/Static-frontends) | [`.dockerignore`](https://github.com/icicle-ai/cicd-templates/blob/main/node-frontend/.dockerignore) |
 
-See the [shared setup and deployment guide](https://github.com/ICICLE-ai/cicd-templates/blob/main/README.md) for configuration, secrets, and the pinned starter workflow.
+Before deploying, the platform team must provision a Tapis pod, allow its image repository, and configure networking and registry access. Your repository needs access to the organization secrets used below.
 
-For help, contact `#icicle-service-support` or open an [issue](https://github.com/ICICLE-ai/cicd-templates/issues).
+**1. Create `icicle-service.yaml` in your service repository.** This example is for Python; change the runtime fields for Node:
+
+```yaml
+schema-version: 2
+service-name: accountapi
+pod-name: accountapi
+service-version: 0.1.0
+project-name: myproject
+service-type: ai
+runtime-type: python
+runtime-version: "3.13"
+include-dev-dependencies: false
+build-apt-packages: []
+runtime-apt-packages: []
+```
+
+For Node, select `node-backend` or `node-frontend` and a quoted Node version such as `"22.11"`. The frontend's Node version is used only during its build. Use the name of your actual provisioned pod.
+
+**2. Add the files required by your runtime guide.** Copy its `.dockerignore`. Backends need an `entrypoint.sh`; the frontend receives its startup script from CI. CI supplies the authoritative Dockerfile and Nginx files, so service-local edits to downloaded copies will be replaced.
+
+**3. Create `.github/workflows/deploy.yaml`:**
+
+```yaml
+name: Deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  deploy:
+    uses: icicle-ai/cicd-templates/.github/workflows/deploy-service.yaml@v2.0.0
+    secrets:
+      TAPIS_TOKEN: ${{ secrets.TAPIS_TOKEN }}
+      REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+      REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+      HEALTHCHECK_TOKEN: ${{ secrets.HEALTHCHECK_TOKEN }}
+```
+
+`HEALTHCHECK_TOKEN` is optional, for health endpoints requiring a bearer token. The other secrets are required. You can also copy the current [starter workflow](https://github.com/icicle-ai/cicd-templates/blob/main/deploy.yaml). Use the pinned workflow above when starting from older downloaded files: the original `v2.0.0` archive's starter still calls `@main`.
+
+**4. Commit and push to your service's `main` branch.** Check the Actions run for build and rollout results.
+
+For help, contact `#icicle-service-support` or open an [issue](https://github.com/icicle-ai/cicd-templates/issues).
+
+---
+
+_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file, then regenerate this wiki._

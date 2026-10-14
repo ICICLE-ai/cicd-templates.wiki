@@ -1,0 +1,38 @@
+## Versioning
+
+Pin the reusable workflow and manual template downloads to **`v2.0.0`**. CI fetches the Dockerfiles, startup files, and helpers from the workflow's exact commit. Update the pin deliberately when adopting another tested release.
+
+These settings are independent:
+
+| Version | Meaning |
+|---|---|
+| Template release (`v2.0.0`) | Shared Dockerfiles, workflow, and runtime files. |
+| `schema-version` | Rules for the service configuration; this release supports 1 and 2. |
+| `service-version` | Application release. |
+| `runtime-version` | Python or Node interpreter/toolchain version. |
+
+Images record `io.icicle.template.version` and `io.icicle.template.revision`. CI supplies the corresponding `TEMPLATE_VERSION` and `TEMPLATE_REVISION` build arguments; manual builds default to `development` and `unknown`. The published `v1` predates this setup. See [release notes](https://github.com/icicle-ai/cicd-templates/wiki/Release-notes).
+
+## Maintaining the templates
+
+Make shared build and startup changes here. Before publishing a release, run the checks below and verify deployment against a provisioned test pod:
+
+```bash
+python3 -m venv /tmp/icicle-template-tests
+. /tmp/icicle-template-tests/bin/activate
+python -m pip install -r scripts/requirements.txt
+python -m unittest discover -s tests -v
+REQUIRE_DOCKER=1 python tests/test_images.py -v
+```
+
+Use Python 3.9+, Nginx with HTTP SSL support, `envsubst`, and OpenSSL. `NGINX_BINARY` can select a local Nginx binary. Image tests require Docker with BuildKit and network access. CI runs both suites; mocked Tapis tests do not replace a live rollout check.
+
+Update `VERSION` and the changelog in the release commit. After checks pass, publish its exact `vMAJOR.MINOR.PATCH` tag, then update onboarding defaults. Never move a published exact tag. Existing services upgrade explicitly.
+
+The Wiki is generated from these Markdown files. To refresh it, clone `https://github.com/ICICLE-ai/cicd-templates.wiki.git`, run `python3 scripts/render_wiki.py /path/to/wiki-checkout` from this repository, then review, commit, and push the Wiki changes. Edit documentation here so future updates preserve it.
+
+For help, contact `#icicle-service-support` or open an [issue](https://github.com/icicle-ai/cicd-templates/issues).
+
+---
+
+_Source: [README.md](https://github.com/icicle-ai/cicd-templates/blob/main/README.md). Edit the repository file, then regenerate this wiki._

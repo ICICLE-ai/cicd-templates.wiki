@@ -1,0 +1,123 @@
+# Static frontends
+
+Use `node-frontend` for an app that builds to static HTML, CSS, and JavaScript. Node runs only during the build; Nginx serves the result. Apps that need a live Node server, including server-side rendering, use the [Node backend guide](https://github.com/icicle-ai/cicd-templates/wiki/Node-backend).
+
+## Prepare the app
+
+Follow the shared [quick start](https://github.com/icicle-ai/cicd-templates/wiki/Home#quick-start), then set `runtime-type: node-frontend` and a quoted Node `runtime-version`, such as `"22.11"`, in `icicle-service.yaml`. See [configuration](https://github.com/icicle-ai/cicd-templates/wiki/Configuration#configuration) for the schema and naming rules.
+
+Your repository needs:
+
+- `package.json` with a `build` script.
+- A committed `package-lock.json` matching that manifest.
+- A build that produces `dist/index.html` and its static assets.
+- The frontend `.dockerignore` from the quick start.
+
+The image runs `npm ci --include=dev` and `npm run build`. Build tools can be dev dependencies; no Node packages ship in the final image. Frameworks and source layouts are your choice. Check the output locally:
+
+```bash
+npm ci
+npm run build
+test -f dist/index.html
+```
+
+CI supplies the Dockerfile, Nginx templates, and startup script from the pinned template release. Persistent changes to those files belong in this shared repository, not your application. Keep the image's default entrypoint and command.
+
+## Call the backend
+
+**New frontends must use relative `/api/...` URLs.** Keep `apiFetch` relative to the frontend origin; do not prepend a backend hostname or compile `BACKEND_URL` into the browser bundle.
+
+```typescript
+export const fetchAccountSession = async (): Promise<AccountSession> => {
+  const response = await apiFetch("/api/account/session");
+  return response.json();
+};
+```
+
+Enforce this convention in application reviews and tests; shared CI does not inspect request code. Backends must expose the matching `/api/...` routes.
+
+Set `BACKEND_URL` in the frontend container's runtime environment:
+
+```text
+BACKEND_URL=http://backend:3000
+```
+
+A request to `/api/account/session?refresh=true` reaches `http://backend:3000/api/account/session?refresh=true`. Nginx preserves the full path, query, method, body, and normal request headers. API errors remain API responses instead of falling back to the SPA.
+
+The value must be an HTTP or HTTPS origin, optionally including a port and one trailing slash. Paths, credentials, query strings, fragments, and whitespace are rejected at startup.
+
+Unset or empty `BACKEND_URL` preserves the previous static/SPA behavior, including `/api/...` falling back to the SPA. This also supports existing deployments where ingress already routes API requests. New clients still follow the relative-path convention.
+
+## Configure the deployed frontend
+
+The [deployment workflow](https://github.com/icicle-ai/cicd-templates/wiki/Deployment#deployment) manages the existing pod's image. Runtime environment and networking remain platform-managed. Merge this setting into the pod's `environment_variables`, retain its other variables, and restart:
+
+```json
+{
+  "environment_variables": {
+    "BACKEND_URL": "https://your-backend-networking-host"
+  }
+}
+```
+
+Use an address reachable **from the frontend container**. `localhost` means the frontend container itself. Docker names such as `backend` require a shared network. For Tapis, use the backend's returned networking URL, normally HTTPS on port 443; its internal listening port is not necessarily exposed at that hostname.
+
+HTTPS uses SNI, the backend hostname as `Host`, and certificate verification against the system CA bundle. Install a private CA in that trust store when required. DNS must resolve at startup; restart the frontend if the resolved backend address changes.
+
+Nginx forwards client address, host, and scheme headers. The ingress must overwrite client-supplied forwarded headers, and backends must trust only known proxies. Configure authentication and cookies for the frontend origin; cookies scoped to the backend domain will not work through this proxy.
+
+Adopting these templates requires one image build. After adoption, changing or removing `BACKEND_URL` needs only an environment update and restart of the same image.
+
+## Test the image locally
+
+From your application directory, fetch all build inputs from the same [template release](https://github.com/icicle-ai/cicd-templates/wiki/Versioning#versioning) used by your workflow:
+
+```bash
+TEMPLATE_REF=v2.0.0
+BASE=https://raw.githubusercontent.com/icicle-ai/cicd-templates/$TEMPLATE_REF
+curl -fsSL "$BASE/node-frontend/Dockerfile" -o Dockerfile
+curl -fsSL "$BASE/node-frontend/nginx.conf" -o nginx.conf
+curl -fsSL "$BASE/node-frontend/nginx-api.conf.template" -o nginx-api.conf.template
+curl -fsSL "$BASE/node-frontend/entrypoint.sh" -o nginx-entrypoint.sh
+
+docker build --build-arg NODE_VERSION=22.11 \
+  --build-arg BUILD_SHA=local-test -t myfrontend:test .
+docker run --rm -d --name frontend-test -p 8000:8000 myfrontend:test
+curl --retry 10 --retry-connrefused --retry-delay 1 \
+  http://localhost:8000/healthcheck        # local-test
+curl -I http://localhost:8000/index.html   # Cache-Control: no-store
+curl http://localhost:8000/a/deep/link    # SPA HTML
+docker stop frontend-test
+```
+
+To check proxying, create a Docker network and start your backend on it with `--name backend`, listening on `0.0.0.0:3000`. Then run the same frontend image:
+
+```bash
+docker network create app-network
+# Start your backend with: --network app-network --name backend
+docker run --rm -d --name frontend-test --network app-network \
+  -p 8000:8000 -e BACKEND_URL=http://backend:3000 myfrontend:test
+curl --retry 10 --retry-connrefused --retry-delay 1 \
+  http://localhost:8000/healthcheck
+curl 'http://localhost:8000/api/account/session?refresh=true'
+docker stop frontend-test
+```
+
+Use an endpoint your backend implements, with any required credentials or body. Check its logs for the complete `/api/...` path and query. Stop the first frontend before reusing port 8000. The downloaded build inputs are temporary; do not commit modified copies.
+
+## Runtime behavior
+
+Nginx serves `/app/site` on port `8000` as the unprivileged `icicle` user. Startup renders and validates configuration under `/tmp/nginx`; graceful shutdown lets active requests finish.
+
+- `/healthcheck` returns the build SHA used by CI to verify rollout.
+- `/assets/` receives long-lived immutable caching; use fingerprinted filenames there.
+- `index.html` is uncached, and unmatched frontend paths fall back to it.
+- `/api` and `/api/...` go to the backend only when `BACKEND_URL` is set.
+
+The site is hosted at `/`. Hosting under a prefix requires coordinated ingress rewriting and bundler/router base settings; API requests still use origin-root `/api/...`.
+
+If API calls return HTML, check `BACKEND_URL` and the startup command. For startup failures or HTTP 502, check DNS, network access, port, and HTTPS certificate trust. For rollout failures, use the [shared deployment guidance](https://github.com/icicle-ai/cicd-templates/wiki/Deployment#deployment).
+
+---
+
+_Source: [node-frontend/service-setup.md](https://github.com/icicle-ai/cicd-templates/blob/main/node-frontend/service-setup.md). Edit the repository file, then regenerate this wiki._
