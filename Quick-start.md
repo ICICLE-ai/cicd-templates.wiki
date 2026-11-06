@@ -2,7 +2,7 @@
 
 Shared builds and deployment for Python services, Node servers, and static frontends. The release pin is **`v2.3.0`**.
 
-New services use schema 3: `service-name` names both the image and deployment pod. Existing schemas 1 and 2 remain supported; see [configuration and migration](https://github.com/icicle-ai/cicd-templates/wiki/Configuration).
+New services use schema 3: `service-name` names both the image and deployment pod. Schemas 1 and 2 remain supported only for repositories created before 2026-10-15; see [configuration and migration](https://github.com/icicle-ai/cicd-templates/wiki/Configuration).
 
 Choose a runtime, then follow its short guide:
 
